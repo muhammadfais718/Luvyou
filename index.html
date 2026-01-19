@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Halimatu Ssa'diah 🌷</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffe4e1, #fff0f5);
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 360px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    p {
+        font-size: 16px;
+        color: #333;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4d6d;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #e63950;
+    }
+
+    /* Tulip bloom + fall animation */
+    .tulip {
+        position: absolute;
+        width: 30px;
+        bottom: -50px;
+        opacity: 0;
+        transform: scale(0);
+        animation: bloomFall 10s linear infinite;
+    }
+
+    @keyframes bloomFall {
+        0% {
+            bottom: -50px;
+            opacity: 0;
+            transform: scale(0);
+        }
+        10% {
+            opacity: 1;
+            transform: scale(0.5);
+        }
+        30% {
+            transform: scale(1); /* fully bloom */
+        }
+        100% {
+            bottom: 110vh;
+            transform: scale(1) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hi Halimatu Ssa'diah 🌷</h1>
+    <img src="matut3.jpeg" alt="matut3" style="width: 100%; border-radius: 15px;">
+    <p id="text">Aku ada benda nak cakap… tapi jangan gelak dulu 😆</p>
+    <button id="btn" onclick="next()">Click sini 😳</button>
+    <audio id="music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<!-- Tulips -->
+<img src="Tulips.jpg" class="tulip" style="left:5%; animation-delay:0s;">
+<img src="Tulips.jpg" class="tulip" style="left:20%; animation-delay:2s;">
+<img src="Tulips.jpg" class="tulip" style="left:40%; animation-delay:4s;">
+<img src="Tulips.jpg" class="tulip" style="left:60%; animation-delay:1s;">
+<img src="Tulips.jpg" class="tulip" style="left:80%; animation-delay:3s;">
+
+<script>
+let step = 0;
+const messages = [
+    "Terima kasih sebab sentiasa buat aku senyum 😄",
+    "Kadang aku ni annoying sikit, tapi kau still tolerate aku 😭",
+    "Kalau aku buat kau happy walaupun sikit, aku dah cukup puas 😏",
+    "Setiap kali fikir pasal kau, aku rasa macam nak peluk je 😳",
+    "Dan bila aku tengok kau, macam bunga tulip yang tengah mekar perlahan-lahan 🌷✨",
+    "So… nak cakap yang aku ni...❤️ Aku sayang kau, Halimatu Ssa'diah 💕🥰"
+];
+
+function next() {
+    const text = document.getElementById("text");
+    const btn = document.getElementById("btn");
+    const music = document.getElementById("music");
+
+    if(step === 0) music.play(); // start music on first click
+
+    if(step < messages.length) {
+        text.innerHTML = messages[step];
+        step++;
+    } else {
+        btn.innerHTML = "🥰💖";
+    }
+}
+</script>
+
+</body>
+</html>
